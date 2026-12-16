@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,25 +9,38 @@
 <body>
     <div class="app">
         <header>
-            <h1>ClipVault</h1>
-            <div class="search-bar">
-                <input type="text" id="searchInput" placeholder="search snippets...">
-                <select id="tagFilter">
-                    <option value="">all tags</option>
-                </select>
+            <div class="header-brand">
+                <h1>ClipVault</h1>
+            </div>
+            <div class="header-controls">
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="Search snippets...">
+                    <select id="tagFilter" aria-label="Filter by tag">
+                        <option value="">All tags</option>
+                    </select>
+                </div>
+                <div class="toggles">
+                    <button type="button" id="langToggle" class="btn-control" aria-label="Switch language">UK</button>
+                    <button type="button" id="themeToggle" class="btn-control" aria-label="Toggle theme">Dark</button>
+                </div>
             </div>
         </header>
 
+        <div id="errorBanner" class="error-banner" role="alert" hidden>
+            <span id="errorMessage"></span>
+            <button type="button" id="errorDismiss" class="error-dismiss" aria-label="Dismiss error">&times;</button>
+        </div>
+
         <main>
-            <div class="sidebar">
-                <button id="newBtn" class="btn-primary">+ new snippet</button>
-                <div id="snippetList" class="snippet-list"></div>
-            </div>
-            <div class="editor-panel">
+            <aside class="sidebar">
+                <button type="button" id="newBtn" class="btn-primary">+ New snippet</button>
+                <div id="snippetList" class="snippet-list" aria-live="polite"></div>
+            </aside>
+            <section class="editor-panel">
                 <div class="editor-header">
-                    <input type="text" id="titleInput" placeholder="untitled snippet">
+                    <input type="text" id="titleInput" placeholder="Untitled snippet">
                     <div class="editor-actions">
-                        <select id="langSelect">
+                        <select id="langSelect" aria-label="Snippet language">
                             <option value="text">Plain Text</option>
                             <option value="python">Python</option>
                             <option value="javascript">JavaScript</option>
@@ -37,15 +50,15 @@
                             <option value="bash">Bash</option>
                             <option value="json">JSON</option>
                         </select>
-                        <button id="saveBtn" class="btn-primary">save</button>
-                        <button id="deleteBtn" class="btn-danger">delete</button>
+                        <button type="button" id="saveBtn" class="btn-primary">Save</button>
+                        <button type="button" id="deleteBtn" class="btn-danger" disabled>Delete</button>
                     </div>
                 </div>
-                <textarea id="contentArea" placeholder="paste your snippet here..."></textarea>
+                <textarea id="contentArea" placeholder="Paste your snippet here..."></textarea>
                 <div class="tag-bar">
-                    <input type="text" id="tagInput" placeholder="add tags (comma separated)">
+                    <input type="text" id="tagInput" placeholder="Add tags (comma separated)">
                 </div>
-            </div>
+            </section>
         </main>
     </div>
     <script src="/static/app.js"></script>
