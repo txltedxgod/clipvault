@@ -1,5 +1,7 @@
 # ClipVault
 
+[English](README.md) · [Українська](README.uk.md)
+
 > Self-hosted clipboard history manager with full-text search, snippet tagging, and dark UI.
 
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.104-009688?style=flat-square&logo=fastapi)](https://fastapi.tiangolo.com)
