@@ -2,7 +2,7 @@
 
 [English](README.md) · [Українська](README.uk.md)
 
-> Self-hosted clipboard history manager with full-text search, snippet tagging, and dark UI.
+> Self-hosted clipboard history manager with full-text search, snippet tagging, light/dark themes, and EN/UK localization.
 
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.104-009688?style=flat-square&logo=fastapi)](https://fastapi.tiangolo.com)
 [![Python](https://img.shields.io/badge/Python-3.11-3776AB?style=flat-square&logo=python)](https://python.org)
@@ -16,10 +16,10 @@
 
 ## Features
 
-- **Snippet Management:** Save and organize code snippets with auto-detected languages.
+- **Snippet Management:** Save and organize code snippets with a manual language selector (Plain Text, Python, JavaScript, HTML, CSS, SQL, Bash, JSON).
 - **Instant Search:** Full-text search across all saved snippet titles and contents.
-- **Tag System:** Categorize and filter snippets by multi-tag selection.
-- **Dark Theme UI:** Clean, responsive, keyboard-friendly interface with zero external JS dependencies.
+- **Tag System:** Categorize and filter snippets by tag selection.
+- **Light & Dark Themes + EN/UK UI:** Clean, responsive interface with persistent theme and language toggles (`localStorage`) and zero external JS dependencies.
 - **Dockerized:** Instant self-hosted deployment with Docker and Docker Compose.
 
 ## Quick Start
@@ -38,6 +38,13 @@ uvicorn main:app --reload
 ```
 
 Open `http://localhost:8000` in your browser.
+
+### Running Tests
+
+```bash
+pip install -r requirements.txt pytest pytest-asyncio httpx
+pytest -v
+```
 
 ## API Reference
 
