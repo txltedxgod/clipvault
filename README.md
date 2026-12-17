@@ -1,64 +1,74 @@
-# ClipVault
+# clipvault
 
 [English](README.md) · [Українська](README.uk.md)
 
-> Self-hosted clipboard history manager with full-text search, snippet tagging, light/dark themes, and EN/UK localization.
+[![CI](https://github.com/txltedxgod/clipvault/actions/workflows/ci.yml/badge.svg)](https://github.com/txltedxgod/clipvault/actions/workflows/ci.yml)
+![License: MIT](https://img.shields.io/badge/License-MIT-3DA639.svg)
 
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.104-009688?style=flat-square&logo=fastapi)](https://fastapi.tiangolo.com)
-[![Python](https://img.shields.io/badge/Python-3.11-3776AB?style=flat-square&logo=python)](https://python.org)
-[![SQLite](https://img.shields.io/badge/SQLite-Async-003B57?style=flat-square&logo=sqlite)](https://sqlite.org)
-[![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=flat-square&logo=docker)](https://docker.com)
-[![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
+- **Snippet Management:** Save and organize code snippets with a manual language selector (Plain Text, Python, JavaScript, HTML, CSS, SQL, Bash, JSON).
 
-`#clipboard-manager` `#snippets` `#fastapi` `#sqlite` `#vanilla-js` `#productivity` `#self-hosted`
+## Highlights
+
+- **Focused Python codebase** — structured around `.ruff_cache/ (0.17.5, CACHEDIR.TAG)`.
+- **Automated verification** — includes local checks and GitHub Actions CI.
+- **HTTP API** — exposes `8` documented route(s) including `GET /`.
 
 ---
 
-## Features
+## Architecture
 
-- **Snippet Management:** Save and organize code snippets with a manual language selector (Plain Text, Python, JavaScript, HTML, CSS, SQL, Bash, JSON).
-- **Instant Search:** Full-text search across all saved snippet titles and contents.
-- **Tag System:** Categorize and filter snippets by tag selection.
-- **Light & Dark Themes + EN/UK UI:** Clean, responsive interface with persistent theme and language toggles (`localStorage`) and zero external JS dependencies.
-- **Dockerized:** Instant self-hosted deployment with Docker and Docker Compose.
+```mermaid
+flowchart LR
+    CLI[Client / HTTP] --> API[FastAPI / App Entrypoint]
+    API --> SVC[Core Logic & Storage]
+```
 
-## Quick Start
+## Project layout
 
-### With Docker
+```text
+.ruff_cache/ (0.17.5, CACHEDIR.TAG)
+Dockerfile
+database.py
+docker-compose.yml
+main.py
+models.py
+pyproject.toml
+requirements.txt
+static/ (app.js, index.html, style.css)
+tests/ (test_api.py)
+```
+
+## Quick start
+
+```bash
+pip install -r requirements.txt
+uvicorn main:app --host 0.0.0.0 --port 8000
+```
+
+### Docker Compose
 
 ```bash
 docker compose up --build
 ```
 
-### Local Development
+## API endpoints
+
+- `GET /`
+- `GET /health`
+- `POST /api/snippets`
+- `GET /api/snippets`
+- `GET /api/snippets/{snippet_id}`
+- `PUT /api/snippets/{snippet_id}`
+- `DELETE /api/snippets/{snippet_id}`
+- `GET /api/tags`
+
+## Testing
 
 ```bash
-pip install -r requirements.txt
-uvicorn main:app --reload
+ruff check .
+pytest -v tests/
 ```
 
-Open `http://localhost:8000` in your browser.
+## License
 
-### Running Tests
-
-```bash
-pip install -r requirements.txt pytest pytest-asyncio httpx
-pytest -v
-```
-
-## API Reference
-
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| `GET` | `/api/snippets` | List snippets (query: `q`, `tag`, `limit`, `offset`) |
-| `POST` | `/api/snippets` | Create a new snippet |
-| `GET` | `/api/snippets/:id` | Get snippet details |
-| `PUT` | `/api/snippets/:id` | Update snippet content/tags |
-| `DELETE` | `/api/snippets/:id` | Delete snippet |
-| `GET` | `/api/tags` | List all unique tags |
-
-## Stack
-
-- **Backend:** FastAPI, SQLAlchemy 2.0 (async), `aiosqlite`
-- **Frontend:** Vanilla JavaScript, Modern CSS
-- **Container:** Docker & Docker Compose
+[MIT](LICENSE)
